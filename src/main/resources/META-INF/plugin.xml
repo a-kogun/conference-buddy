@@ -1,0 +1,53 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>cy.jug.community.conferencebuddy</id>
+
+    <!-- Public plugin name should be written in Title Case.
+     Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Conference Buddy</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor url="https://jug.cy">Cyprus JUG</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        Your conference companion inside the IDE. Pick a conference, browse the schedule, build a
+        personal preference list, get reminders for upcoming sessions, find session materials and
+        live streams, and navigate the venue. Ships with jPrime; more conferences can be added.
+        ]]></description>
+
+    <!-- Product and plugin compatibility requirements (v2 dependencies).
+         The module dependencies wire Compose/Jewel + kotlinx into this plugin's classloader at
+         runtime; without them the UI fails with ClassNotFoundException for Compose runtime classes.
+         Keep this list in sync with the bundledModule(...) entries in build.gradle.kts.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <dependencies>
+        <plugin id="com.intellij.modules.platform"/>
+        <module name="intellij.platform.jewel.foundation"/>
+        <module name="intellij.platform.jewel.ui"/>
+        <module name="intellij.platform.jewel.ideLafBridge"/>
+        <module name="intellij.libraries.compose.runtime.desktop"/>
+        <module name="intellij.libraries.compose.foundation.desktop"/>
+        <module name="intellij.libraries.skiko"/>
+        <module name="intellij.libraries.kotlinx.serialization.core"/>
+        <module name="intellij.libraries.kotlinx.serialization.json"/>
+        <module name="intellij.libraries.kotlinx.coroutines.core"/>
+        <module name="intellij.libraries.kotlinx.datetime"/>
+        <module name="intellij.libraries.jsoup"/>
+    </dependencies>
+
+    <resource-bundle>messages.ConferenceBuddyBundle</resource-bundle>
+
+    <!-- Extensions defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="ConferenceBuddy" factoryClass="cy.jug.community.ConferenceBuddyToolWindowFactory"
+                    anchor="right" icon="AllIcons.Toolwindows.ToolWindowMessages"/>
+        <notificationGroup id="Conference Buddy Reminders" displayType="BALLOON"/>
+        <notificationGroup id="Conference Buddy Schedule Updates" displayType="BALLOON"/>
+        <postStartupActivity implementation="cy.jug.community.reminders.ConferenceBuddyStartupActivity"/>
+    </extensions>
+
+</idea-plugin>
