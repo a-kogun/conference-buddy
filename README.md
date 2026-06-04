@@ -48,8 +48,30 @@ platform notifications, a shared `ViewModel`).
 
 ## Requirements
 
-- IntelliJ IDEA **2026.1** (build 261) — Community or Ultimate.
+- IntelliJ IDEA **2026.1** (build 261) or any **2026.x** release — Community or Ultimate.
 - JDK 21 (Gradle toolchain will fetch it if needed).
+
+## Install
+
+Conference Buddy isn't on the JetBrains Marketplace yet — install it from the packaged `.zip`.
+
+**1. Get the `.zip`** — either:
+
+- **Download a release** — grab `conference-buddy-<version>.zip` from the
+  [Releases page](https://github.com/a-kogun/conference-buddy/releases/latest), or
+- **Build it yourself** — run `./gradlew buildPlugin`; the artifact lands at
+  `build/distributions/conference-buddy-<version>.zip`.
+
+**2. Install it in the IDE:**
+
+1. **Settings/Preferences** → **Plugins** (<kbd>⌘,</kbd> on macOS, <kbd>Ctrl+Alt+S</kbd> on Windows/Linux).
+2. Click the **⚙️ gear** icon at the top → **Install Plugin from Disk…**
+3. Select the downloaded/built `conference-buddy-<version>.zip` (pick the **zip itself**, don't unpack it).
+4. **Restart the IDE** when prompted.
+
+Open the **Conference Buddy** tool window from the right-hand toolbar to start.
+
+> Do not unzip the archive — the IDE installs the plugin straight from the `.zip`.
 
 ## Build & run
 

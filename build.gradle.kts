@@ -16,8 +16,9 @@ kotlin {
 intellijPlatform {
     pluginConfiguration {
         ideaVersion {
+            // Compatible with 2026.1 (build 261) and every 2026.x release (build 26x).
             sinceBuild = "261"
-            untilBuild = "261.*"
+            untilBuild = "269.*"
         }
         changeNotes = provider {
             "Initial public release of Conference Buddy. See CHANGELOG.md for details."

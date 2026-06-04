@@ -1,5 +1,6 @@
 package cy.jug.community
 
+import com.intellij.openapi.project.DumbAware
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.util.Disposer
 import com.intellij.openapi.wm.ToolWindow
@@ -22,8 +23,11 @@ import org.jetbrains.jewel.bridge.JewelComposePanel
  *
  * Each tool window gets its own [AgendaViewModel] over the shared application-level
  * [ConferenceRepository]. The view model's coroutine scope is cancelled when the tool window closes.
+ *
+ * Implements [DumbAware] because the UI relies only on network/scraping and bundled data, not on
+ * indexes — so the tool window is usable immediately and never waits for project indexing.
  */
-class ConferenceBuddyToolWindowFactory : ToolWindowFactory {
+class ConferenceBuddyToolWindowFactory : ToolWindowFactory, DumbAware {
     override fun shouldBeAvailable(project: Project) = true
 
     override fun createToolWindowContent(project: Project, toolWindow: ToolWindow) {
